@@ -11,35 +11,36 @@
 
 ---
 
-## Вариант 1
+## Вариант 4
 
-**Задача 1 (синтаксис методов).** Для каждой категории товаров найти количество товаров и среднюю цену. Оставить категории, где средняя цена выше 10 000. Отсортировать по средней цене по убыванию.
+**Задача 1 (синтаксис методов).** Используя метод `Join` (клиенты и заказы), посчитать для каждого города количество заказов и их общую сумму. Вывести два города с наибольшей суммой.
 
-- Функция: `static IEnumerable<CategoryStat> GetExpensiveCategories(List<Product> products)`
-- Класс `CategoryStat`: `Category` (string), `ProductsCount` (int), `AveragePrice` (decimal)
-- `ToString()`: `$"{Category}: товаров {ProductsCount}, средняя цена {AveragePrice:F2}"`
+- Функция: `static IEnumerable<CityOrders> GetCityOrders(List<Customer> customers, List<Order> orders)`
+- Класс `CityOrders`: `City` (string), `OrdersCount` (int), `Total` (decimal)
+- `ToString()`: `$"{City}: заказов {OrdersCount}, сумма {Total:F0}"`
 
-**Задача 2 (синтаксис запросов).** Вывести клиентов, у которых **не менее двух заказов**. Для каждого вычислить через `let` количество заказов и общее число позиций (`OrderItem`) во всех его заказах. Отсортировать по числу позиций по убыванию, при равенстве по имени.
+**Задача 2 (синтаксис запросов).** Для заказов, в которых **две и более позиции**, вывести номер заказа, имя клиента (через `join`), число позиций и общее количество единиц товара (оба значения через `let`) и сумму заказа. Отсортировать по сумме по убыванию.
 
-- Функция: `static IEnumerable<CustomerActivity> GetActiveCustomers(List<Customer> customers)`
-- Класс `CustomerActivity`: `Name` (string), `OrdersCount` (int), `PositionsCount` (int)
-- `ToString()`: `$"{Name}: заказов {OrdersCount}, позиций {PositionsCount}"`
+- Функция: `static IEnumerable<OrderInfo> GetMultiPositionOrders(List<Order> orders, List<Customer> customers)`
+- Класс `OrderInfo`: `OrderId` (int), `Customer` (string), `Positions` (int), `Units` (int), `Total` (decimal)
+- `ToString()`: `$"Заказ {OrderId}, {Customer}: позиций {Positions}, единиц {Units}, сумма {Total:F0}"`
 
 ---
 
-## Вариант 2
+## Вариант 5
 
-**Задача 1 (синтаксис методов).** Сгруппировать заказы по номеру месяца создания (`CreatedAt.Month`). Для каждого месяца найти количество заказов и общую сумму. Оставить месяцы с суммой больше 100 000. Отсортировать по сумме по убыванию.
+**Задача 1 (синтаксис методов).** Сгруппировать заказы по имени клиента. Для каждого клиента найти количество заказов и общее количество единиц товара. Вывести трёх клиентов с наибольшим количеством единиц, при равенстве по имени.
 
-- Функция: `static IEnumerable<MonthStat> GetTopMonths(List<Order> orders)`
-- Класс `MonthStat`: `Month` (int), `OrdersCount` (int), `Total` (decimal)
-- `ToString()`: `$"Месяц {Month}: заказов {OrdersCount}, сумма {Total:F0}"`
+- Функция: `static IEnumerable<CustomerUnits> GetTopCustomersByUnits(List<Order> orders)`
+- Класс `CustomerUnits`: `Customer` (string), `OrdersCount` (int), `UnitsCount` (int)
+- `ToString()`: `$"{Customer}: заказов {OrdersCount}, единиц {UnitsCount}"`
 
-**Задача 2 (синтаксис запросов).** Для каждого клиента вычислить через `let` количество всех его заказов и количество **крупных** заказов (сумма больше 50 000). Оставить клиентов, у которых есть хотя бы один крупный заказ. Отсортировать по числу крупных заказов по убыванию, затем по имени.
+**Задача 2 (синтаксис запросов).** Для каждого товара вычислить через `let` среднюю цену всех товаров, затем (вторым `let`) разницу между ценой товара и средней ценой. Оставить товары дороже средней. Отсортировать по разнице по убыванию.
 
-- Функция: `static IEnumerable<BigOrdersInfo> GetBigOrderCustomers(List<Customer> customers)`
-- Класс `BigOrdersInfo`: `Name` (string), `BigOrders` (int), `AllOrders` (int)
-- `ToString()`: `$"{Name}: крупных заказов {BigOrders} из {AllOrders}"`
+- Функция: `static IEnumerable<PriceInfo> GetProductsAboveAverage(List<Product> products)`
+- Класс `PriceInfo`: `Product` (string), `Price` (decimal), `AboveAverage` (decimal)
+- `ToString()`: `$"{Product}: цена {Price:F0}, выше средней на {AboveAverage:F2}"`
+
 
 ---
 
