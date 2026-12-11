@@ -10,37 +10,35 @@
 - Формат `F0` означает вывод без дробной части, `F2` означает два знака после точки.
 
 ---
+## Вариант 7
 
-## Вариант 4
+**Задача 1 (синтаксис методов).** Сгруппировать клиентов по городу. Оставить города, где есть хотя бы один совершеннолетний клиент (возраст не менее 18). Для каждого города вывести название и список имён всех его клиентов через запятую (имена по алфавиту, использовать `string.Join`). Города отсортировать по названию.
 
-**Задача 1 (синтаксис методов).** Используя метод `Join` (клиенты и заказы), посчитать для каждого города количество заказов и их общую сумму. Вывести два города с наибольшей суммой.
+- Функция: `static IEnumerable<CityRoster> GetCityRoster(List<Customer> customers)`
+- Класс `CityRoster`: `City` (string), `Names` (string)
+- `ToString()`: `$"{City}: {Names}"`
 
-- Функция: `static IEnumerable<CityOrders> GetCityOrders(List<Customer> customers, List<Order> orders)`
-- Класс `CityOrders`: `City` (string), `OrdersCount` (int), `Total` (decimal)
-- `ToString()`: `$"{City}: заказов {OrdersCount}, сумма {Total:F0}"`
+**Задача 2 (синтаксис запросов).** Для каждого заказа найти имя клиента (через `join`). Вычислить через `let` позиции заказа из категории «Аксессуары», затем (вторым `let`) сумму по этим позициям. Оставить заказы, где сумма по аксессуарам не менее 5 000. Отсортировать по этой сумме по убыванию.
 
-**Задача 2 (синтаксис запросов).** Для заказов, в которых **две и более позиции**, вывести номер заказа, имя клиента (через `join`), число позиций и общее количество единиц товара (оба значения через `let`) и сумму заказа. Отсортировать по сумме по убыванию.
-
-- Функция: `static IEnumerable<OrderInfo> GetMultiPositionOrders(List<Order> orders, List<Customer> customers)`
-- Класс `OrderInfo`: `OrderId` (int), `Customer` (string), `Positions` (int), `Units` (int), `Total` (decimal)
-- `ToString()`: `$"Заказ {OrderId}, {Customer}: позиций {Positions}, единиц {Units}, сумма {Total:F0}"`
-
+- Функция: `static IEnumerable<AccessoryOrder> GetAccessoryOrders(List<Order> orders, List<Customer> customers)`
+- Класс `AccessoryOrder`: `OrderId` (int), `Customer` (string), `AccessoriesSum` (decimal)
+- `ToString()`: `$"Заказ {OrderId}, {Customer}: аксессуаров на {AccessoriesSum:F0}"`
 ---
 
-## Вариант 5
 
-**Задача 1 (синтаксис методов).** Сгруппировать заказы по имени клиента. Для каждого клиента найти количество заказов и общее количество единиц товара. Вывести трёх клиентов с наибольшим количеством единиц, при равенстве по имени.
+## Вариант 9
 
-- Функция: `static IEnumerable<CustomerUnits> GetTopCustomersByUnits(List<Order> orders)`
-- Класс `CustomerUnits`: `Customer` (string), `OrdersCount` (int), `UnitsCount` (int)
-- `ToString()`: `$"{Customer}: заказов {OrdersCount}, единиц {UnitsCount}"`
+**Задача 1 (синтаксис методов).** Сгруппировать заказы по имени клиента. Оставить клиентов, у которых больше одного заказа. Для каждого найти дату первого и последнего заказа и число дней между ними. Отсортировать по дате первого заказа по возрастанию.
 
-**Задача 2 (синтаксис запросов).** Для каждого товара вычислить через `let` среднюю цену всех товаров, затем (вторым `let`) разницу между ценой товара и средней ценой. Оставить товары дороже средней. Отсортировать по разнице по убыванию.
+- Функция: `static IEnumerable<RepeatCustomer> GetRepeatCustomers(List<Order> orders)`
+- Класс `RepeatCustomer`: `Customer` (string), `OrdersCount` (int), `FirstOrder` (DateTime), `LastOrder` (DateTime), `DaysBetween` (int)
+- `ToString()`: `$"{Customer}: заказов {OrdersCount}, с {FirstOrder:dd.MM.yyyy} по {LastOrder:dd.MM.yyyy} ({DaysBetween} дн.)"`
 
-- Функция: `static IEnumerable<PriceInfo> GetProductsAboveAverage(List<Product> products)`
-- Класс `PriceInfo`: `Product` (string), `Price` (decimal), `AboveAverage` (decimal)
-- `ToString()`: `$"{Product}: цена {Price:F0}, выше средней на {AboveAverage:F2}"`
+**Задача 2 (синтаксис запросов).** Для товаров дороже 5 000 вычислить через `let` цену со скидкой 15% (цена × `0.85m`) и (вторым `let`) размер скидки в рублях. Отсортировать по размеру скидки по убыванию.
 
+- Функция: `static IEnumerable<DiscountInfo> GetDiscountedProducts(List<Product> products)`
+- Класс `DiscountInfo`: `Product` (string), `Category` (string), `Discounted` (decimal), `Discount` (decimal)
+- `ToString()`: `$"{Product} ({Category}): со скидкой {Discounted:F0}, скидка {Discount:F0}"`
 
 ---
 
